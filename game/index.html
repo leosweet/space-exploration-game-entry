@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astral Drift — Expedition to the Veil Nebula</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Top HUD: ship, resources, mission clock -->
+  <header id="hud-top">
+    <div class="hud-block hud-ship">
+      <div class="hud-ship-name"><span id="ship-name">SS Wayfarer</span> · <span id="station-name">Meridian Station</span></div>
+      <div class="hud-gauge"><label>FUEL</label><div class="gauge"><div id="hud-fuel-fill" class="fill fuel"></div></div><span id="hud-fuel-num">100</span></div>
+      <div class="hud-gauge"><label>HULL</label><div class="gauge"><div id="hud-hull-fill" class="fill hull"></div></div><span id="hud-hull-num">100</span></div>
+    </div>
+    <div class="hud-block hud-mission">
+      <div class="hud-stat"><label>ORE</label><span id="hud-ore">0 / 40</span></div>
+      <div class="hud-stat"><label>DATA</label><span id="hud-data">0</span></div>
+      <div class="hud-stat"><label>ARTIFACT</label><span id="hud-artifact">0</span></div>
+      <div class="hud-stat"><label>CHARTED</label><span id="hud-charted">0 / 6</span></div>
+      <div class="hud-stat"><label>SCORE</label><span id="hud-score">0</span></div>
+    </div>
+    <div class="hud-block hud-clock-block">
+      <div class="hud-clock-label">MISSION CLOCK</div>
+      <div id="hud-clock">6:00</div>
+      <div id="hud-coords">X 0 · Y 0</div>
+      <div id="hud-speed">0 m/s</div>
+    </div>
+  </header>
+
+  <!-- Return-home banner -->
+  <div id="hud-return">OBJECTIVES COMPLETE — return to Meridian Station and DOCK (F)</div>
+
+  <!-- Discovery log -->
+  <aside id="log-panel">
+    <h2>DISCOVERY LOG</h2>
+    <ul id="log-list" data-count="0"></ul>
+  </aside>
+
+  <!-- Minimap -->
+  <aside id="map-panel">
+    <h2>STAR CHART</h2>
+    <canvas id="minimap" width="220" height="150"></canvas>
+    <div class="map-legend"><span class="dot good"></span> charted <span class="dot ship"></span> Wayfarer <span class="dot station"></span> station</div>
+  </aside>
+
+  <!-- Bottom action bar -->
+  <footer id="hud-bottom">
+    <div id="hud-hint">WASD / arrows thrust · click a world to autopilot · Q scan · E harvest</div>
+    <div id="hud-actions">
+      <button id="btn-scan" class="action" disabled>SCAN (Q)</button>
+      <button id="btn-harvest" class="action" disabled>HARVEST (E)</button>
+      <button id="btn-dock" class="action">DOCK (F)</button>
+      <button id="btn-pause" class="action ghost">PAUSE (P)</button>
+      <button id="btn-mute" class="action ghost">🔊 SOUND ON</button>
+    </div>
+  </footer>
+
+  <!-- Title screen -->
+  <section id="screen-title" class="screen show">
+    <div class="screen-card">
+      <div class="kicker">MAKE.FUN · BEST SPACE EXPLORATION GAME</div>
+      <h1 id="game-title">ASTRAL DRIFT</h1>
+      <p id="game-subtitle" class="subtitle">Expedition to the Veil Nebula</p>
+      <p class="brief">Six worlds orbit Helios Prime. Chart them all, bring home <strong id="title-ore">40</strong> ore,
+        and dock at Meridian Station before the clock runs out. Fuel is a decision: every burn costs,
+        the belt bites, and the ice world of Korrigan is the only fuel in the dark. Something is
+        broadcasting from the Veil — it only answers once <strong id="title-planets">6</strong> worlds are charted.</p>
+      <div class="controls">
+        <div><kbd>W A S D</kbd> / <kbd>← ↑ ↓ →</kbd> thrust &amp; steer</div>
+        <div><kbd>Click</kbd> a world — autopilot there (or scan in range)</div>
+        <div><kbd>Q</kbd> scan &nbsp; <kbd>E</kbd> harvest &nbsp; <kbd>F</kbd> dock &nbsp; <kbd>P</kbd> pause &nbsp; <kbd>M</kbd> mute</div>
+      </div>
+      <button id="btn-start" class="big">LAUNCH EXPEDITION</button>
+      <div class="mission-line">MISSION CLOCK <strong id="title-time">6:00</strong> · HULL 100 · FUEL 100</div>
+    </div>
+  </section>
+
+  <!-- Pause screen -->
+  <section id="screen-pause" class="screen">
+    <div class="screen-card small">
+      <h1>PAUSED</h1>
+      <p class="brief">The Wayfarer holds position. The clock waits.</p>
+      <button id="btn-resume" class="big">RESUME</button>
+    </div>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="screen">
+    <div class="screen-card">
+      <h1 id="end-title">EXPEDITION COMPLETE</h1>
+      <p id="end-reason" class="subtitle"></p>
+      <div class="end-stats">
+        <div id="end-charted"></div>
+        <div id="end-ore"></div>
+        <div id="end-time"></div>
+      </div>
+      <h2 class="end-log-title">EXPEDITION LOG</h2>
+      <ul id="end-log" class="end-log"></ul>
+      <button id="btn-restart" class="big">FLY AGAIN (R)</button>
+    </div>
+  </section>
+
+  <div id="smoke-badge" aria-hidden="true"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
