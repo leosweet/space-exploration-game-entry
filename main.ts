@@ -37,8 +37,13 @@ function copyTree(srcDir, destDir) {
   }
 }
 
-rmSync(outDir, { recursive: true, force: true });
+// /output is a mount point in the grading sandbox: the program must never
+// delete, rename, rebuild or chmod /output itself. It starts empty, so only
+// remove the entries inside it.
 mkdirSync(outDir, { recursive: true });
+for (const name of readdirSync(outDir)) {
+  rmSync(join(outDir, name), { recursive: true, force: true });
+}
 
 copyTree(join(repoRoot, 'game'), join(outDir, 'game'));
 copyTree(join(repoRoot, 'screenshots'), join(outDir, 'screenshots'));
